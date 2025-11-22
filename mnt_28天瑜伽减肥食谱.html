@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>瑜伽减肥食谱 - 28天健康计划</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #10b981;
+            --primary-dark: #059669;
+            --secondary: #f59e0b;
+            --accent: #ec4899;
+            --bg-main: #f0fdf4;
+            --bg-card: #ffffff;
+            --text-primary: #064e3b;
+            --text-secondary: #065f46;
+            --border: #bbf7d0;
+            --shadow: rgba(16, 185, 129, 0.1);
+        }
+
+        .dark {
+            --primary: #34d399;
+            --primary-dark: #10b981;
+            --secondary: #fbbf24;
+            --accent: #f472b6;
+            --bg-main: #0f172a;
+            --bg-card: #1e293b;
+            --text-primary: #e0f2fe;
+            --text-secondary: #bae6fd;
+            --border: #334155;
+            --shadow: rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background: var(--bg-main);
+            color: var(--text-primary);
+            transition: background 0.3s, color 0.3s;
+            padding-bottom: 80px;
+            overflow-x: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 1.5rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 20px var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header h1 {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.5px;
+        }
+
+        .header .subtitle {
+            font-size: 0.875rem;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+
+        .tab-nav {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+
+        .tab-nav::-webkit-scrollbar {
+            display: none;
+        }
+
+        .tab-btn {
+            flex: 1;
+            min-width: 100px;
+            padding: 0.75rem 1rem;
+            border: 2px solid var(--border);
+            background: var(--bg-card);
+            color: var(--text-secondary);
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px var(--shadow);
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .week-selector {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            padding: 0.5rem 0;
+        }
+
+        .week-btn {
+            padding: 0.5rem 1.25rem;
+            border: 2px solid var(--border);
+            background: var(--bg-card);
+            color: var(--text-secondary);
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            font-size: 0.85rem;
+        }
+
+        .week-btn.active {
+            background: var(--secondary);
+            color: white;
+            border-color: var(--secondary);
+            box-shadow: 0 2px 8px rgba(245, 158, 11, 0.3);
+        }
+
+        .day-selector {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .day-btn {
+            aspect-ratio: 1;
+            border: 2px solid var(--border);
+            background: var(--bg-card);
+            color: var(--text-secondary);
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.25rem;
+            font-size: 0.875rem;
+            position: relative;
+        }
+
+        .day-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            transform: scale(1.05);
+        }
+
+        .day-btn.checked::after {
+            content: '✓';
+            position: absolute;
+            top: 2px;
+            right: 2px;
+            width: 18px;
+            height: 18px;
+            background: var(--accent);
+            color: white;
+            border-radius: 50%;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .day-label {
+            font-size: 0.7rem;
+            opacity: 0.8;
+        }
+
+        .meal-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 12px var(--shadow);
+            border: 1px solid var(--border);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .meal-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px var(--shadow);
+        }
+
+        .meal-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .meal-icon {
+            font-size: 1.75rem;
+        }
+
+        .meal-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .meal-items {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .meal-item {
+            padding: 0.625rem 1rem;
+            background: var(--bg-main);
+            border-radius: 8px;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            border-left: 3px solid var(--primary);
+            transition: all 0.3s ease;
+        }
+
+        .meal-item:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateX(4px);
+        }
+
+        .principle-section {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 12px var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        .principle-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .principle-content {
+            line-height: 1.8;
+            color: var(--text-secondary);
+        }
+
+        .principle-content h3 {
+            font-size: 1.05rem;
+            color: var(--text-primary);
+            margin: 1rem 0 0.5rem;
+            font-weight: 600;
+        }
+
+        .principle-content ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .principle-content li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .principle-content li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 1rem;
+            border-radius: 12px;
+            margin: 1rem 0;
+            font-weight: 500;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+        }
+
+        .food-category {
+            margin: 1rem 0;
+            padding: 1rem;
+            background: var(--bg-main);
+            border-radius: 12px;
+            border-left: 4px solid var(--secondary);
+        }
+
+        .category-title {
+            font-weight: 600;
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+            font-size: 1.05rem;
+        }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--bg-card);
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-around;
+            padding: 0.75rem 0;
+            box-shadow: 0 -2px 12px var(--shadow);
+            z-index: 100;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.25rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.75rem;
+            flex: 1;
+            padding: 0.25rem;
+        }
+
+        .nav-item.active {
+            color: var(--primary);
+        }
+
+        .nav-icon {
+            font-size: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .nav-item.active .nav-icon {
+            transform: scale(1.2);
+        }
+
+        .search-box {
+            margin-bottom: 1.5rem;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid var(--border);
+            background: var(--bg-card);
+            color: var(--text-primary);
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            font-family: 'Noto Sans SC', sans-serif;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            padding: 1.25rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 2px 8px var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin-top: 0.25rem;
+        }
+
+        .emoji {
+            font-style: normal;
+        }
+
+        @media (max-width: 640px) {
+            .header h1 {
+                font-size: 1.25rem;
+            }
+
+            .tab-btn {
+                font-size: 0.85rem;
+                padding: 0.625rem 0.75rem;
+            }
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 2rem;
+            max-width: 400px;
+            width: 100%;
+            box-shadow: 0 8px 32px var(--shadow);
+            text-align: center;
+            animation: modalSlideIn 0.3s ease;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .modal-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-text {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .modal-btn {
+            padding: 0.75rem 2rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .modal-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .diet-type-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: var(--accent);
+            color: white;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            margin-left: 0.5rem;
+        }
+
+        .fist-guide {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin: 1rem 0;
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+        }
+
+        .fist-guide h4 {
+            margin-bottom: 0.75rem;
+            font-size: 1.1rem;
+        }
+
+        .fist-item {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .fist-item:last-child {
+            border-bottom: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🧘‍♀️ 28天瑜伽减肥食谱</h1>
+        <div class="subtitle">28天健康饮食计划 · 科学营养 · 轻松瘦身</div>
+    </div>
+
+    <div class="container">
+        <!-- 统计卡片 -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-value" id="checkDays">0</div>
+                <div class="stat-label">已打卡天数</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">28</div>
+                <div class="stat-label">计划总天数</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">84</div>
+                <div class="stat-label">食谱总数</div>
+            </div>
+        </div>
+
+        <!-- Tab导航 -->
+        <div class="tab-nav">
+            <button class="tab-btn active" onclick="switchTab('menu')">📅 每日食谱</button>
+            <button class="tab-btn" onclick="switchTab('principles')">📖 饮食原则</button>
+            <button class="tab-btn" onclick="switchTab('foods')">🥗 食物清单</button>
+        </div>
+
+        <!-- 每日食谱Tab -->
+        <div id="menuTab" class="tab-content active">
+            <div class="week-selector">
+                <button class="week-btn active" onclick="switchWeek(1, true)">第1周 在家做</button>
+                <button class="week-btn" onclick="switchWeek(2, true)">第2周 在家做</button>
+                <button class="week-btn" onclick="switchWeek(3, true)">第3周 在家做</button>
+                <button class="week-btn" onclick="switchWeek(4, false)">第4周 外食</button>
+            </div>
+
+            <div class="day-selector" id="daySelector"></div>
+
+            <div id="menuContent"></div>
+        </div>
+
+        <!-- 饮食原则Tab -->
+        <div id="principlesTab" class="tab-content">
+            <div class="principle-section">
+                <div class="principle-title">🎯 黄金减脂饮食结构</div>
+                <div class="fist-guide">
+                    <h4>✊ 以拳为单位（与自己拳头大小对比）</h4>
+                    <div class="fist-item"><strong>早餐：</strong>2拳主食 + 1手掌厚蛋白 + 1拳蔬菜</div>
+                    <div class="fist-item"><strong>午餐：</strong>1拳主食 + 1拳肉类 + 2拳蔬菜</div>
+                    <div class="fist-item"><strong>晚餐：</strong>1拳肉类 + 2拳蔬菜（不吃主食）</div>
+                    <div class="fist-item"><strong>加餐：</strong>适宜水果、坚果一小把（上午10:30、下午3:30）</div>
+                </div>
+                <div class="highlight-box">
+                    ⏰ 每天总摄入量：不超过11个拳头
+                </div>
+            </div>
+
+            <div class="principle-section">
+                <div class="principle-title">🍽️ 饮食结构详解</div>
+                <div class="principle-content">
+                    <h3>早餐（总量3拳）</h3>
+                    <p>粗粮全麦吐司 + 鸡蛋 + 燕麦 + 低脂脱脂牛奶 + 无糖豆浆 + 素包子 + 清淡蔬菜（任意搭配）</p>
+
+                    <h3>午餐（总量3拳）</h3>
+                    <p>清淡蔬菜 + 肉类（牛肉鸡肉鱼虾-高蛋白低脂肪肉类）+ 主食（最好是糙米饭杂粮饭）</p>
+
+                    <h3>晚餐（总量3拳）</h3>
+                    <p>不吃主食，清淡蔬菜为主，可适量搭配清淡肉类不超1拳</p>
+
+                    <h3>加餐（每次1拳）</h3>
+                    <p>每天可以加餐两次，分别是早10:30左右/下午4点左右，主要是水果（低糖分低热量）或坚果（30克就可以）</p>
+                </div>
+            </div>
+
+            <div class="principle-section">
+                <div class="principle-title">💧 水分摄入</div>
+                <div class="highlight-box">
+                    水的摄入量 = 自己体重公斤数 × 40ml<br>
+                    <small style="opacity: 0.9; display: block; margin-top: 0.5rem;">例如：体重60kg，每天需要喝 60 × 40 = 2400ml 水</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- 食物清单Tab -->
+        <div id="foodsTab" class="tab-content">
+            <div class="search-box">
+                <input type="text" class="search-input" id="searchInput" placeholder="🔍 搜索食物...">
+            </div>
+
+            <div id="noResults" style="display: none; text-align: center; padding: 3rem 1rem;">
+                <div style="font-size: 3rem; margin-bottom: 1rem;">🔍</div>
+                <div style="font-size: 1.1rem; color: var(--text-secondary);">没有找到相关食物</div>
+                <div style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 0.5rem;">试试其他关键词吧</div>
+            </div>
+
+            <div id="foodList">
+                <div class="principle-section">
+                    <div class="category-title">🍚 主食（每天总摄入不超过3拳）</div>
+                    <div class="principle-content">
+                        <ul>
+                            <li>面条每周最多两次，放在午餐吃，必须清淡</li>
+                            <li>粗粮饭最好，偶尔米饭也可以代替，多粗粮少细粮</li>
+                            <li>饺子可以吃素的或虾肉的，其他的不吃</li>
+                            <li>土豆、玉米、紫薯、红薯、南瓜是可以替代米面的主食类</li>
+                            <li>每天三个拳头主食摄入：早餐2拳，午餐1拳，晚餐不吃主食</li>
+                            <li>❌ 不吃任何粉类（红薯粉、米粉等）</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="principle-section">
+                    <div class="category-title">🥒 蔬菜（每天4-6拳，不低于4拳）</div>
+                    <div class="principle-content">
+                        <ul>
+                            <li>✅ 任何蔬菜种类都可以搭配，注意做法清淡不油腻</li>
+                            <li>✅ 菌菇类也可以吃</li>
+                            <li>❌ 不吃泡菜</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="principle-section">
+                    <div class="category-title">🍗 肉类（每天1-2拳，不低于1拳）</div>
+                    <div class="principle-content">
+                        <h3>首选推荐（高蛋白低脂肪）</h3>
+                        <ul>
+                            <li>鸡胸肉、鱼、虾、牛肉</li>
+                        </ul>
+                        <h3>次类推荐</h3>
+                        <ul>
+                            <li>瘦猪肉、羊肉、去皮鸭肉</li>
+                        </ul>
+                        <h3>❌ 不可以吃</h3>
+                        <ul>
+                            <li>肥肉、肉皮、速食包装肉制品、卤味肉食（卤鸡爪、鸭爪等）</li>
+                        </ul>
+                        <div class="highlight-box">
+                            肉汤每天最多摄入1小碗（约1拳），必须去掉汤表层油脂
+                        </div>
+                    </div>
+                </div>
+
+                <div class="principle-section">
+                    <div class="category-title">🥜 坚果（每天30g最多）</div>
+                    <div class="principle-content">
+                        <ul>
+                            <li>一般放在早餐或者加餐补充</li>
+                            <li>✅ 首选：原味核桃、原味大杏仁</li>
+                            <li>✅ 次选：原味开心果、原味腰果、原味花生</li>
+                            <li>❌ 不可以吃：松子、瓜子类</li>
+                            <li>黑芝麻算坚果类每天补充5-10g，红枣每天摄入2-3个</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="principle-section">
+                    <div class="category-title">🍎 水果（每天最多2拳）</div>
+                    <div class="principle-content">
+                        <h3>✅ 首选推荐</h3>
+                        <ul>
+                            <li>苹果、猕猴桃、白心火龙果、橙子、柚子、梨、李子、百香果</li>
+                        </ul>
+                        <h3>✅ 次类推荐</h3>
+                        <ul>
+                            <li>芒果、香蕉、山竹</li>
+                        </ul>
+                        <h3>❌ 不吃高糖分高热量水果</h3>
+                        <ul>
+                            <li>甜瓜类、西瓜、荔枝、葡萄类、龙眼、榴莲等</li>
+                        </ul>
+                        <div class="highlight-box">
+                            💡 水果不要和正餐一起吃，放在加餐补充
+                        </div>
+                    </div>
+                </div>
+
+                <div class="principle-section">
+                    <div class="category-title">🥛 饮品类</div>
+                    <div class="principle-content">
+                        <ul>
+                            <li>牛奶要低脂或者脱脂，每天摄入量200-350ml</li>
+                            <li>酸奶必须是无糖的，每天摄入量100ml</li>
+                            <li>豆浆无糖，每天摄入量100-150ml</li>
+                            <li>✅ 可以喝茶和黑咖啡</li>
+                            <li>❌ 其他任何饮料都不能喝（包括乳酸菌饮料）</li>
+                            <li>鲜榨果汁不建议，最好直接吃水果</li>
+                            <li>蜂蜜每天最多1小勺约1-12g摄入量</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 底部导航 -->
+    <div class="bottom-nav">
+        <div class="nav-item active" onclick="switchTab('menu')">
+            <div class="nav-icon">📅</div>
+            <div>食谱</div>
+        </div>
+        <div class="nav-item" onclick="switchTab('principles')">
+            <div class="nav-icon">📖</div>
+            <div>原则</div>
+        </div>
+        <div class="nav-item" onclick="switchTab('foods')">
+            <div class="nav-icon">🥗</div>
+            <div>食物</div>
+        </div>
+    </div>
+
+    <!-- 打卡成功模态框 -->
+    <div class="modal" id="checkModal">
+        <div class="modal-content">
+            <div class="modal-icon">✅</div>
+            <div class="modal-title">打卡成功！</div>
+            <div class="modal-text" id="quoteText" style="font-style: italic; line-height: 1.8; margin-bottom: 1rem;">坚持就是胜利，继续加油！💪</div>
+            <div id="quoteAuthor" style="color: var(--primary); font-size: 0.9rem; margin-bottom: 1.5rem; font-weight: 500;"></div>
+            <button class="modal-btn" onclick="closeModal()">继续加油 💪</button>
+        </div>
+    </div>
+
+    <script>
+        // 励志名言数据库
+        const inspirationalQuotes = [
+            { text: "成功不是将来才有的，而是从决定去做的那一刻起，持续累积而成。", author: "— 俞敏洪" },
+            { text: "你的身体是你最重要的资产，好好照顾它。", author: "— 杰克·拉兰" },
+            { text: "照顾好你的身体，它是你唯一能够居住的地方。", author: "— 吉姆·罗恩" },
+            { text: "健康不是一切，但失去健康就失去一切。", author: "" },
+            { text: "成功的秘诀在于坚持自己的目标和信念。", author: "— 本杰明·迪斯雷利" },
+            { text: "每一次的坚持，都是成功的累积。", author: "— 毛泽东" },
+            { text: "你不需要很厉害才能开始，但你需要开始才能变得很厉害。", author: "— 齐格·齐格勒" },
+            { text: "改变从现在开始，而不是明天。", author: "" },
+            { text: "健康是智慧的条件，是愉快的标志。", author: "— 爱默生" },
+            { text: "你今天所做的决定，决定了你明天的样子。", author: "" },
+            { text: "没有什么比健康更重要，没有什么比坚持更珍贵。", author: "" },
+            { text: "成功需要付出代价，不成功需要付出更高的代价。", author: "" },
+            { text: "要么自律，要么平庸。", author: "" },
+            { text: "当你觉得为时已晚时，恰恰是最早的时候。", author: "" },
+            { text: "你的身材，暴露了你的生活状态。", author: "" },
+            { text: "自律的人生才自由。", author: "" },
+            { text: "每一个优秀的人，都有一段沉默的时光。", author: "" },
+            { text: "你不逼自己一把，永远不知道自己有多优秀。", author: "" },
+            { text: "努力的意义，就是以后的日子里，放眼望去全是自己喜欢的人和事。", author: "" },
+            { text: "世界上最棒的事是，每天早上醒来又是崭新的一天，完全免费，永不断货。", author: "" }
+        ];
+
+        // 获取随机名言
+        function getRandomQuote() {
+            return inspirationalQuotes[Math.floor(Math.random() * inspirationalQuotes.length)];
+        }
+
+        // 28天食谱数据
+        const menuData = {
+            week1: {
+                home: true,
+                days: [
+                    {
+                        breakfast: ['小米粥、蒸地瓜', '凉拌木耳', '水煮鸡蛋'],
+                        lunch: ['糙米饭', '香菇蒸鸡翅', '白菜炖豆腐'],
+                        dinner: ['清炒奶白菜', '手撕鸡胸肉']
+                    },
+                    {
+                        breakfast: ['猪肉白菜包子', '糯米红豆稀饭', '枸杞鸡蛋羹'],
+                        lunch: ['大米紫米饭', '白灼基围虾', '手撕包菜'],
+                        dinner: ['水煮生菜', '海带排骨汤']
+                    },
+                    {
+                        breakfast: ['西红柿鸡蛋疙瘩汤'],
+                        lunch: ['养麦馒头', '青椒炒猪肝', '清炒娃娃菜'],
+                        dinner: ['香煎巴沙鱼', '白菜炖豆腐']
+                    },
+                    {
+                        breakfast: ['全麦面包', '脱脂牛奶', '西芹叶蛋糕串儿炊'],
+                        lunch: ['紫薯香米饭', '西红柿牛腩', '西兰花炒虾仁'],
+                        dinner: ['蒜蓉茼蒿', '拍黄瓜']
+                    },
+                    {
+                        breakfast: ['薏米红豆粥', '清炒空心菜', '卤牛肉'],
+                        lunch: ['蔬菜鸡丝面'],
+                        dinner: ['草鱼炖豆腐']
+                    },
+                    {
+                        breakfast: ['玉米发糕', '蚝油生菜', '紫菜鸡蛋汤'],
+                        lunch: ['米饭', '蒜蓉蒸生蚝', '清炒油麦菜'],
+                        dinner: ['蒜茄龙利鱼']
+                    },
+                    {
+                        breakfast: ['土豆鸡蛋饼', '凉拌菠菜', '红枣豆浆'],
+                        lunch: ['薏仁紫米饭', '清蒸带鱼', '素炒丝瓜'],
+                        dinner: ['口磨嫩鸭汤']
+                    }
+                ]
+            },
+            week2: {
+                home: true,
+                days: [
+                    {
+                        breakfast: ['小米南瓜粥', '清炒小白菜', '凉拌鸡丝'],
+                        lunch: ['糙米红枣饭', '孜然羊葱爆羊肉', '西芹炒虾仁'],
+                        dinner: ['绿豆芽韭菜炒鸡蛋', '西芹炒虾仁']
+                    },
+                    {
+                        breakfast: ['杂粮馒头', '热牛奶', '水煮娃娃菜'],
+                        lunch: ['西红柿鸡蛋炒饭', '清炒油麦菜'],
+                        dinner: ['杏鲍菇炒肉片', '清炒西葫芦']
+                    },
+                    {
+                        breakfast: ['蒸玉米', '原味豆浆', '醋溜白菜'],
+                        lunch: ['清汤面', '清蒸黄花鱼', '清炒丝瓜'],
+                        dinner: ['白菜炖牛肉']
+                    },
+                    {
+                        breakfast: ['蒸地瓜', '黄瓜炒木耳', '热牛奶'],
+                        lunch: ['米饭', '萝卜花甲汤', '青椒炒鸡蛋'],
+                        dinner: ['香菇蒸鸡块']
+                    },
+                    {
+                        breakfast: ['猪肉白菜恒饼'],
+                        lunch: ['大米小米红薯饭', '白萝卜烧排骨', '芹菜炒豆干', '彩椒炒肉丝'],
+                        dinner: ['蛤蜊豆腐汤', '香菇扒青菜']
+                    },
+                    {
+                        breakfast: ['鸡蛋番茄三明治', '纯牛奶', '清炒菜心'],
+                        lunch: ['白面饼', '猪肝炒木耳', '青椒炒白菜'],
+                        dinner: ['平菇烧鸡块']
+                    }
+                ]
+            },
+            week3: {
+                home: true,
+                days: [
+                    {
+                        breakfast: ['虾仁蔬菜稀饭', '蒸玉米', '丝瓜炒鸡蛋'],
+                        lunch: ['紫薯花卷', '口磨炒肉片', '蒜蓉茼蒿'],
+                        dinner: ['芹蓝炒牛肉']
+                    },
+                    {
+                        breakfast: ['牛奶燕麦片', '蒸鸡蛋羹', '西芹炒茭白', '黄绿豆芽炒鸡胗'],
+                        lunch: ['黑芝麻山药酱饭', '芦笋虾球', '海带牛肉汤'],
+                        dinner: ['青豆炒雪菜']
+                    },
+                    {
+                        breakfast: ['红枣燕米粥', '水煮蛋', '咖喱菜花'],
+                        lunch: ['薏米山药饭', '姜白炒肉片', '豆腐蘑菇汤'],
+                        dinner: ['窝笋炒鸡柳']
+                    },
+                    {
+                        breakfast: ['红薯紫米粥', '水煮蛋', '蒜苗萝卜丝'],
+                        lunch: ['芒果山药饭', '麦白炒肉片', '蒜蓉西兰花', '蒜苗炒牛肉'],
+                        dinner: ['青豆炒雪菜', '豆腐蘑菇汤']
+                    },
+                    {
+                        breakfast: ['香菇鸡肉粥', '杏仁菠菜', ''],
+                        lunch: ['煮玉米', '尖椒炒豆皮', '芹菜炒豌豆'],
+                        dinner: ['烤孜然鱼']
+                    },
+                    {
+                        breakfast: ['青椒茄子包子', '卤牛肉', '西红柿蛋花汤', '清炒红萝卜叶'],
+                        lunch: ['南瓜饭', '冬瓜虾皮汤', '茶树菇炒肉'],
+                        dinner: ['茶树菇沙肉汤']
+                    }
+                ]
+            },
+            week4: {
+                home: false,
+                days: [
+                    {
+                        breakfast: ['煎饼果子(无薄脆)', '五谷豆浆', '圣女果(自带)'],
+                        lunch: ['青椒肉丝盖饭', '清炒小油菜'],
+                        dinner: ['凉拌西葫芦丝', '冬瓜丸子汤']
+                    },
+                    {
+                        breakfast: ['韭菜鲜虾包子', '豆腐脑', '凉拌齐蓝'],
+                        lunch: ['清汤拉面', '卤牛肉', '蔬菜拼盘'],
+                        dinner: ['剁椒鱼头', '干锅手撕包菜']
+                    },
+                    {
+                        breakfast: ['鸡蛋培根汉堡', '原味豆浆', '凉拌海带丝', '紫菜蛋花汤'],
+                        lunch: ['凉皮(多加黄瓜)', '卤牛肉'],
+                        dinner: ['白菜炖猪肉', '韭菜炒鸭血']
+                    },
+                    {
+                        breakfast: ['鲜虾鱼片粥', '素包子', '凉拌海带丝'],
+                        lunch: ['鸡肉木耳水饺'],
+                        dinner: ['酸汤龙利鱼']
+                    },
+                    {
+                        breakfast: ['三鲜馄饨', '煎蛋', ''],
+                        lunch: ['全麦面包', '葱油罗马生菜', '鸡排蔬菜沙拉', '小青菜炖冻豆腐'],
+                        dinner: ['麻辣烫火锅(各种蔬菜、豆腐、鸭鸡蛋、土豆、地瓜)', '白灼芹蓝']
+                    },
+                    {
+                        breakfast: ['蔬菜馒', '羊杂汤', ''],
+                        lunch: ['白米饭', '木须肉', '凉拌小菜', '青菜炒油菜'],
+                        dinner: ['韩式豆腐汤']
+                    }
+                ]
+            }
+        };
+
+        let currentWeek = 1;
+        let currentDay = 0;
+        let isHomeStyle = true;
+        let checkedDays = new Set();
+
+        // 从内存加载打卡数据
+        function loadCheckData() {
+            // 使用内存存储，刷新后会重置
+            updateCheckCount();
+        }
+
+        // 保存打卡数据到内存
+        function saveCheckData() {
+            // 使用内存存储，刷新后会重置
+            updateCheckCount();
+        }
+
+        // 更新打卡天数显示
+        function updateCheckCount() {
+            document.getElementById('checkDays').textContent = checkedDays.size;
+        }
+
+        // 初始化
+        function init() {
+            loadCheckData();
+            renderDaySelector();
+            renderMenu();
+
+            // 检测主题
+            if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                document.documentElement.classList.add('dark');
+            }
+            window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', event => {
+                if (event.matches) {
+                    document.documentElement.classList.add('dark');
+                } else {
+                    document.documentElement.classList.remove('dark');
+                }
+            });
+
+            // 搜索功能
+            document.getElementById('searchInput').addEventListener('input', function(e) {
+                const searchTerm = e.target.value.toLowerCase().trim();
+                const sections = document.querySelectorAll('#foodList .principle-section');
+                const noResults = document.getElementById('noResults');
+                let hasResults = false;
+
+                sections.forEach(section => {
+                    const text = section.textContent.toLowerCase();
+                    if (searchTerm === '' || text.includes(searchTerm)) {
+                        section.style.display = 'block';
+                        hasResults = true;
+                    } else {
+                        section.style.display = 'none';
+                    }
+                });
+
+                // 显示或隐藏"无结果"提示
+                if (searchTerm !== '' && !hasResults) {
+                    noResults.style.display = 'block';
+                } else {
+                    noResults.style.display = 'none';
+                }
+            });
+        }
+
+        // 切换周
+        function switchWeek(week, homeStyle) {
+            currentWeek = week;
+            isHomeStyle = homeStyle;
+            currentDay = 0;
+
+            // 更新周按钮状态
+            document.querySelectorAll('.week-btn').forEach((btn, index) => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            renderDaySelector();
+            renderMenu();
+        }
+
+        // 渲染日期选择器
+        function renderDaySelector() {
+            const selector = document.getElementById('daySelector');
+            const weekKey = `week${currentWeek}`;
+            const days = menuData[weekKey].days;
+
+            selector.innerHTML = '';
+            days.forEach((day, index) => {
+                const dayNum = (currentWeek - 1) * 7 + index + 1;
+                const isChecked = checkedDays.has(dayNum);
+                const btn = document.createElement('button');
+                btn.className = `day-btn ${index === currentDay ? 'active' : ''} ${isChecked ? 'checked' : ''}`;
+                btn.innerHTML = `
+                    <div>Day</div>
+                    <div class="day-label">${dayNum}</div>
+                `;
+                btn.onclick = () => {
+                    currentDay = index;
+                    renderDaySelector();
+                    renderMenu();
+                };
+                selector.appendChild(btn);
+            });
+        }
+
+        // 检查是否可以打卡（是否按顺序）
+        function canCheckDay(dayNum) {
+            if (checkedDays.has(dayNum)) {
+                return false; // 已经打卡了
+            }
+            // 检查前面的天是否都已打卡
+            for (let i = 1; i < dayNum; i++) {
+                if (!checkedDays.has(i)) {
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        // 渲染食谱
+        function renderMenu() {
+            const weekKey = `week${currentWeek}`;
+            const dayData = menuData[weekKey].days[currentDay];
+            const content = document.getElementById('menuContent');
+            const dayNum = (currentWeek - 1) * 7 + currentDay + 1;
+            const isChecked = checkedDays.has(dayNum);
+            const canCheck = canCheckDay(dayNum);
+
+            const dietTypeBadge = isHomeStyle
+                ? '<span class="diet-type-badge">在家做</span>'
+                : '<span class="diet-type-badge">外食</span>';
+
+            let buttonHtml = '';
+            if (isChecked) {
+                buttonHtml = '<button class="modal-btn" disabled style="opacity: 0.5; cursor: not-allowed;">✅ 已打卡</button>';
+            } else if (canCheck) {
+                buttonHtml = `<button class="modal-btn" onclick="checkDay(${dayNum})">✓ 完成今日打卡</button>`;
+            } else {
+                buttonHtml = '<button class="modal-btn" disabled style="opacity: 0.5; cursor: not-allowed; background: #6b7280;">⏸️ 请先完成前面的打卡</button>';
+            }
+
+            content.innerHTML = `
+                <div class="meal-card">
+                    <div class="meal-header">
+                        <div class="meal-icon">🌅</div>
+                        <div class="meal-title">早餐 ${dietTypeBadge}</div>
+                    </div>
+                    <div class="meal-items">
+                        ${dayData.breakfast.map(item => item ? `<div class="meal-item">${item}</div>` : '').join('')}
+                    </div>
+                </div>
+
+                <div class="meal-card">
+                    <div class="meal-header">
+                        <div class="meal-icon">☀️</div>
+                        <div class="meal-title">午餐 ${dietTypeBadge}</div>
+                    </div>
+                    <div class="meal-items">
+                        ${dayData.lunch.map(item => item ? `<div class="meal-item">${item}</div>` : '').join('')}
+                    </div>
+                </div>
+
+                <div class="meal-card">
+                    <div class="meal-header">
+                        <div class="meal-icon">🌙</div>
+                        <div class="meal-title">晚餐 ${dietTypeBadge}</div>
+                    </div>
+                    <div class="meal-items">
+                        ${dayData.dinner.map(item => item ? `<div class="meal-item">${item}</div>` : '').join('')}
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin-top: 2rem;">
+                    ${buttonHtml}
+                </div>
+            `;
+        }
+
+        // 打卡
+        function checkDay(dayNum) {
+            if (checkedDays.has(dayNum)) {
+                return; // 已经打卡过了
+            }
+
+            // 检查是否可以打卡（必须按顺序，不能跳过前面的天）
+            for (let i = 1; i < dayNum; i++) {
+                if (!checkedDays.has(i)) {
+                    // 弹出提示：需要先完成前面的天数
+                    showOrderWarning(i);
+                    return;
+                }
+            }
+
+            // 可以打卡
+            checkedDays.add(dayNum);
+            saveCheckData();
+            renderDaySelector();
+            renderMenu();
+            showModal();
+        }
+
+        // 显示顺序打卡提示
+        function showOrderWarning(missedDay) {
+            const modal = document.createElement('div');
+            modal.className = 'modal active';
+            modal.innerHTML = `
+                <div class="modal-content">
+                    <div class="modal-icon" style="font-size: 3rem;">⚠️</div>
+                    <div class="modal-title">请按顺序打卡</div>
+                    <div class="modal-text">你需要先完成 Day ${missedDay} 的打卡哦！<br>坚持每天按时打卡才能养成好习惯💪</div>
+                    <button class="modal-btn" onclick="this.closest('.modal').remove()">我知道了</button>
+                </div>
+            `;
+            document.body.appendChild(modal);
+
+            // 点击外部关闭
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    modal.remove();
+                }
+            });
+        }
+
+        // 显示模态框
+        function showModal() {
+            const quote = getRandomQuote();
+            document.getElementById('quoteText').textContent = quote.text;
+            document.getElementById('quoteAuthor').textContent = quote.author;
+            document.getElementById('checkModal').classList.add('active');
+        }
+
+        // 关闭模态框
+        function closeModal() {
+            document.getElementById('checkModal').classList.remove('active');
+        }
+
+        // 切换Tab
+        function switchTab(tab) {
+            // 更新tab按钮状态
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // 更新底部导航状态
+            document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+            const navItems = document.querySelectorAll('.nav-item');
+            if (tab === 'menu') navItems[0].classList.add('active');
+            if (tab === 'principles') navItems[1].classList.add('active');
+            if (tab === 'foods') navItems[2].classList.add('active');
+
+            // 显示对应内容
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            if (tab === 'menu') document.getElementById('menuTab').classList.add('active');
+            if (tab === 'principles') document.getElementById('principlesTab').classList.add('active');
+            if (tab === 'foods') document.getElementById('foodsTab').classList.add('active');
+
+            // 滚动到顶部
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // 点击模态框外部关闭
+        document.getElementById('checkModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // 页面加载完成后初始化
+        init();
+    </script>
+</body>
+</html>
